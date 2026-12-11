@@ -4,6 +4,8 @@ A small simulation of students walking across a campus, which I made for a multi
 
 Walking wears down the grass, and people prefer to walk where it is already worn. After a while there is a network of dirt paths that nobody designed.
 
+![Paths forming on the campus](demo.gif)
+
 Open `index.html` in a browser. There is nothing to install.
 
 ## How it works

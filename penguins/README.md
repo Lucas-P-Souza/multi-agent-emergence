@@ -4,6 +4,8 @@ A simulation of emperor penguins trying to stay warm in a storm, which I made fo
 
 Each penguin only reacts to how cold it is and to the neighbours around it. Together they form a huddle where they take turns on the cold side, although no rule tells them to.
 
+![Penguins huddling as the wind turns](demo.gif)
+
 Open `index.html` in a browser. There is nothing to install.
 
 ## How it works
