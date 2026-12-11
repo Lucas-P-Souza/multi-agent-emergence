@@ -13,4 +13,12 @@ Two small multi-agent simulations I made for a course on multi-agent systems (I2
 </tr>
 </table>
 
-Each folder is a static web page written in plain HTML, CSS and JavaScript. To run one, open its `index.html` in a browser. There is nothing to install.
+## How to run
+
+Each folder is a static web page written in plain HTML, CSS and JavaScript. Nothing to install and no server needed.
+
+```
+git clone https://github.com/Lucas-P-Souza/multi-agent-emergence.git
+```
+
+Then open `trails/index.html` or `penguins/index.html` in a browser. Each README explains how to use its simulation.

@@ -6,7 +6,23 @@ Walking wears down the grass, and people prefer to walk where it is already worn
 
 ![Paths forming on the campus](demo.gif)
 
-Open `index.html` in a browser. There is nothing to install.
+## How to run
+
+Nothing to install and no server needed. Either download the repository as a ZIP or clone it:
+
+```
+git clone https://github.com/Lucas-P-Souza/multi-agent-emergence.git
+```
+
+Then open `trails/index.html` in a browser (double-click it).
+
+## How to use
+
+- The big window shows a group of 60 walkers. The small one in the corner shows a single walker on the same map with the same rules. Click the small window to swap them.
+- Use the sliders to change the speed and the number of walkers.
+- Drag a building to a new spot and watch the paths move.
+- "Charts and diagram" scrolls down to the measurements, a short explanation and a diagram of the mechanism. "Advanced settings" there has trail attraction, wear, regrowth time and "Show straight lines".
+- `Space` pauses and `R` restarts.
 
 ## How it works
 

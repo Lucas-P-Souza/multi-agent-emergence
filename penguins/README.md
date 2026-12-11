@@ -6,7 +6,23 @@ Each penguin only reacts to how cold it is and to the neighbours around it. Toge
 
 ![Penguins huddling as the wind turns](demo.gif)
 
-Open `index.html` in a browser. There is nothing to install.
+## How to run
+
+Nothing to install and no server needed. Either download the repository as a ZIP or clone it:
+
+```
+git clone https://github.com/Lucas-P-Souza/multi-agent-emergence.git
+```
+
+Then open `penguins/index.html` in a browser (double-click it).
+
+## How to use
+
+- The big window shows a colony of 80 penguins. The small one in the corner shows a single penguin with the same rules. Click the small window to swap them.
+- Use the sliders to change the speed, the number of penguins and the wind strength. Click or drag the compass to turn the wind.
+- `+` and `-` zoom the colony. "Show path" zooms out to the point where the group started, and the mini-map in the corner shows the path of the group (red) and of one followed penguin (pink). Click another penguin to follow it.
+- "Charts and diagram" scrolls down to the measurements, a short explanation and a diagram of the mechanism.
+- `Space` pauses.
 
 ## How it works
 
