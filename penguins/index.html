@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Penguins in the Blizzard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="hero">
+<div id="stage"><canvas id="cGroup"></canvas></div>
+
+<div id="frame"></div>
+<div class="zoom ovl">
+  <button id="zout" title="Zoom out">−</button><button id="zin" title="Zoom in">+</button><button id="zall" title="See the whole path since the start">Show path</button>
+</div>
+<div class="panel minimap ovl">
+  <h2>Group path</h2>
+  <canvas id="mapCanvas" width="440" height="260"></canvas>
+  <div class="cleg"><span class="r">group</span><span class="p">followed penguin</span><span id="dist">0.0 m</span></div>
+</div>
+<div class="side">
+<div class="panel title">
+  <h1>Penguins in the Blizzard</h1>
+  <p>How penguins huddle in a storm</p>
+</div>
+
+<div class="panel score">
+  <h2 id="groupTag">80 penguins</h2>
+  <div class="m"><span class="l">Temperature</span><span class="v" id="groupT">37.6 °C</span></div>
+  <div class="bar"><i id="groupBar"></i></div>
+  <div class="m"><span class="l">Edge/centre rotation</span><span class="v" id="groupRot">0%</span></div>
+  <div class="bar"><i id="rotBar" class="rot"></i></div>
+  <div class="m"><span class="l">Downwind drift</span><span class="v" id="groupDrift">0.0 m</span></div>
+  <div class="thermo"><span>cold</span><div class="grad"></div><span>warm</span></div>
+  <h2 class="second">All alone</h2>
+  <div class="m"><span class="l" id="soloState">—</span><span class="v" id="soloT">37.6 °C</span></div>
+  <div class="bar"><i id="soloBar"></i></div>
+</div>
+
+<div class="panel mini">
+  <h2 id="miniName">All alone</h2>
+  <div class="slot" id="slot"><canvas id="cSolo"></canvas><button id="swap" title="Click to enlarge"><span>Enlarge</span></button></div>
+</div>
+</div>
+
+<div class="panel dock">
+  <button id="play">Pause</button>
+  <button id="reset">Restart</button>
+  <label>Speed <input id="speed" type="range" min="0" max="100" step="0.5" value="40.5"><output id="speedOut">×1</output></label>
+  <label>Penguins <input id="n" type="range" min="10" max="150" step="1" value="80"><output id="nOut">80</output></label>
+  <span class="windbox" title="Click or drag to turn the wind"><svg class="dial" id="dial" viewBox="-32 -32 64 64" aria-label="Wind direction (click or drag)">
+        <circle r="30" fill="#eaf6ff" stroke="#123a5c" stroke-width="1"/>
+        <text x="0" y="-19" text-anchor="middle" font-size="9" fill="#3f6a8f">N</text><text x="0" y="26" text-anchor="middle" font-size="9" fill="#3f6a8f">S</text>
+        <text x="-24" y="3" text-anchor="middle" font-size="9" fill="#3f6a8f">W</text><text x="24" y="3" text-anchor="middle" font-size="9" fill="#3f6a8f">E</text>
+        <g id="dialArrow"><line x1="-15" y1="0" x2="11" y2="0" stroke="#123a5c" stroke-width="4" stroke-linecap="round"/><path d="M19,0 L8,-7 L8,7 z" fill="#123a5c"/></g>
+      </svg><b id="windName">West wind</b></span>
+  <label>Strength <input id="wind" type="range" min="0" max="100" step="1" value="70"><output id="windOut">70 km/h</output></label>
+  <button id="help" class="gold">Charts and diagram ↓</button>
+</div>
+</div>
+
+<div id="drawer">
+  <div class="sheet">
+    <button id="close">Back to top ↑</button>
+    <p class="verdict" id="verdict"></p>
+    <p class="follow" id="followInfo"></p>
+    <div class="below">
+    <section class="chartwrap">
+      <h3>Metrics over time</h3>
+      <div class="charts">
+        <div><h4>Body temperature (°C)</h4><canvas id="chartT"></canvas>
+          <div class="legend"><span class="g">Colony: average</span><span class="s">Lone penguin</span></div></div>
+        <div><h4>Rotation (%) and drift (m)</h4><canvas id="chartR"></canvas>
+          <div class="legend"><span class="r">% that have been on edge and inside</span><span class="d">downwind drift (m)</span></div></div>
+      </div>
+      <p class="hint">"Edge" means more than 30% of the body has no neighbour against it. "Inside" means surrounded on all sides. Rotation and drift are counted once the group has formed (90% of the penguins in one cluster).</p>
+    </section>
+    <section>
+      <h3>What emerges?</h3>
+      <p>Every penguin follows the same rules and there is no leader. When one is too cold and exposed, it walks off to find shelter next to others.</p>
+      <p>No rule mentions a huddle or taking turns, but both appear. Penguins on the windy side get cold, walk around the group and squeeze in on the sheltered side. Others arrive behind them, so they end up in the middle and later on the edge again. The whole group slowly drifts downwind. A penguin on its own, in the same storm, freezes.</p>
+      <p>Try:</p>
+      <ul>
+        <li>turning the wind;</li>
+        <li>setting its strength to 0: the group still forms but stops rotating;</li>
+        <li>lowering the number of penguins.</li>
+      </ul>
+      <p class="hint">Time is sped up so everything happens in about 2 minutes. A real emperor penguin can withstand a blizzard for hours, and a real huddle takes hours to rotate.</p>
+    </section>
+  </div>
+
+  <section class="diagram">
+    <h3>Mechanism diagram</h3>
+    <svg viewBox="0 0 1200 625" role="img" aria-label="Mechanism diagram">
+      <defs>
+        <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f1d1a"/></marker>
+        <marker id="arO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a4501c"/></marker>
+        <marker id="arB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2c5f8a"/></marker>
+        <marker id="arP" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a3195f"/></marker>
+      </defs>
+      <style>
+        .t { font: 600 15px "Noto Sans", Arial, sans-serif; fill: #1f1d1a; }
+        .s { font: 13px "Noto Sans", Arial, sans-serif; fill: #55514a; }
+        .h { font: 18px "Noto Serif", Georgia, serif; fill: #1f1d1a; }
+        .hs { font: italic 13px "Noto Serif", Georgia, serif; fill: #6b665d; }
+        .box { fill: #faf8f3; stroke: #1f1d1a; stroke-width: 1; }
+        .boxE { fill: #f1ece0; stroke: #1f1d1a; stroke-width: 1; }
+        .boxEnv { fill: #faf8f3; stroke: #1f1d1a; stroke-width: 1; stroke-dasharray: 4 3; }
+      </style>
+      <text class="h" x="30" y="40">1. Individual rules</text><text class="hs" x="30" y="60">the same for every penguin</text>
+      <text class="h" x="420" y="40">2. Interactions</text><text class="hs" x="420" y="60">between neighbours, and with the wind</text>
+      <text class="h" x="880" y="40">3. Emergent behaviour</text><text class="hs" x="880" y="60">in the group, not in any rule</text>
+
+      <rect class="box" x="28" y="76" width="334" height="78"/><text class="t" x="42" y="100">① Heat balance</text><text class="s" x="42" y="120">makes heat; loses it wherever no neighbour</text><text class="s" x="42" y="138">covers it, faster in the wind</text>
+      <rect class="box" x="28" y="164" width="334" height="78"/><text class="t" x="42" y="188">② Sense (locally)</text><text class="s" x="42" y="208">its surface temperature, the wind it gets,</text><text class="s" x="42" y="226">touching neighbours and those seen within ~3.6 m</text>
+      <rect class="box" x="28" y="252" width="334" height="78"/><text class="t" x="42" y="276">③ Decide</text><text class="s" x="42" y="296">cold and exposed → start walking;</text><text class="s" x="42" y="314">feels sheltered → stop</text>
+      <rect class="box" x="28" y="340" width="334" height="96"/><text class="t" x="42" y="364">④ Walk</text><text class="s" x="42" y="384">back to the wind + towards visible neighbours;</text><text class="s" x="42" y="402">if a neighbour is in the way, go around</text><text class="s" x="42" y="420">along its side</text>
+      <rect class="box" x="28" y="446" width="334" height="60"/><text class="t" x="42" y="470">⑤ Bodies</text><text class="s" x="42" y="490">they can't overlap, so they push</text>
+
+      <rect class="boxEnv" x="420" y="78" width="400" height="56"/><text class="t" x="436" y="101">Wind: mostly hits the front line</text><text class="s" x="436" y="121">each penguin shields the ones behind it</text>
+
+      <rect class="box" x="430" y="178" width="170" height="64"/><text class="t" x="515" y="203" text-anchor="middle">Huddle up</text><text class="s" x="515" y="223" text-anchor="middle">rules ① ④ ⑤</text>
+      <rect class="box" x="640" y="178" width="170" height="64"/><text class="t" x="725" y="203" text-anchor="middle">More shelter</text><text class="s" x="725" y="223" text-anchor="middle">less heat loss</text>
+      <path d="M600,200 L636,200" stroke="#a4501c" stroke-width="1.8" marker-end="url(#arO)"/>
+      <path d="M725,242 Q620,272 520,246" fill="none" stroke="#a4501c" stroke-width="1.8" marker-end="url(#arO)"/>
+      <circle cx="622" cy="258" r="13" fill="#a4501c"/><text x="622" y="265" text-anchor="middle" style="font:700 20px system-ui;fill:#faf8f3">+</text>
+      <text x="436" y="300" class="t" style="fill:#a4501c">Positive loop: aggregation</text>
+      <text x="436" y="318" class="s">shelter keeps penguins in and draws more</text>
+
+      <rect class="box" x="418" y="338" width="188" height="74"/><text class="t" x="512" y="362" text-anchor="middle">Windward side:</text><text class="s" x="512" y="382" text-anchor="middle">gets cold, leaves</text><text class="s" x="512" y="400" text-anchor="middle">rules ② ③</text>
+      <rect class="box" x="636" y="338" width="194" height="74"/><text class="t" x="733" y="362" text-anchor="middle">Walks around</text><text class="s" x="733" y="382" text-anchor="middle">rejoins on the lee side</text><text class="s" x="733" y="400" text-anchor="middle">rule ④</text>
+      <rect class="box" x="560" y="438" width="200" height="74"/><text class="t" x="660" y="462" text-anchor="middle">Those behind</text><text class="s" x="660" y="482" text-anchor="middle">lose their shield:</text><text class="s" x="660" y="500" text-anchor="middle">new front line</text>
+      <path d="M606,375 L632,375" stroke="#2c5f8a" stroke-width="1.8" marker-end="url(#arB)"/>
+      <path d="M733,412 L733,434" fill="none" stroke="#2c5f8a" stroke-width="1.8" marker-end="url(#arB)"/>
+      <path d="M558,475 Q500,470 500,416" fill="none" stroke="#2c5f8a" stroke-width="1.8" marker-end="url(#arB)"/>
+      <circle cx="480" cy="462" r="13" fill="#2c5f8a"/><text x="480" y="469" text-anchor="middle" style="font:700 20px system-ui;fill:#faf8f3">−</text>
+      <text x="420" y="532" class="t" style="fill:#2c5f8a">Negative loop: replacement</text>
+
+      <rect class="boxE" x="876" y="78" width="298" height="64"/><text class="t" x="890" y="103">A compact huddle</text><text class="s" x="890" y="124">everyone warm: ≈ 38 °C on average</text>
+      <rect class="boxE" x="876" y="156" width="298" height="78"/><text class="t" x="890" y="181">Edge ↔ centre rotation</text><text class="s" x="890" y="202">≈ 90% of penguins have been on the edge</text><text class="s" x="890" y="220">and inside within 2 min (70 km/h wind)</text>
+      <rect class="boxE" x="876" y="248" width="298" height="64"/><text class="t" x="890" y="273">Downwind drift</text><text class="s" x="890" y="294">≈ 4 m in 2 min</text>
+      <rect class="boxE" x="876" y="326" width="298" height="64"/><text class="t" x="890" y="351">Alone: no shelter</text><text class="s" x="890" y="372">same rules, freezes in ≈ 1 min</text>
+      <rect class="boxE" x="876" y="404" width="298" height="64"/><text class="t" x="890" y="429">Follows the wind</text><text class="s" x="890" y="450">if the wind turns; no wind, no rotation</text>
+
+      <path d="M366,300 L424,300" stroke="#1f1d1a" stroke-width="1.8" marker-end="url(#ar)"/>
+      <path d="M814,210 L870,140" stroke="#1f1d1a" stroke-width="1.8" marker-end="url(#ar)"/>
+      <path d="M834,372 L870,236" stroke="#1f1d1a" stroke-width="1.8" marker-end="url(#ar)"/>
+      <path d="M1025,470 Q1025,585 700,588 Q380,588 300,512" fill="none" stroke="#a3195f" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#arP)"/>
+      <text x="700" y="614" text-anchor="middle" class="s" style="fill:#a3195f">feedback: the shape of the group decides who gets cold and moves</text>
+    </svg>
+  </section>
+
+    <details class="adv">
+      <summary>Advanced settings</summary>
+      <label>Air temperature <input id="ta" type="range" min="-45" max="-10" step="1"><output id="taOut"></output></label>
+      <label>View distance <input id="perc" type="range" min="4" max="30" step="1"><output id="percOut"></output></label>
+      <label>Seed <input id="seed" type="number" min="1" max="9999" value="1"></label>
+      <label><input id="follow" type="checkbox" checked> Follow a penguin (click another one to switch)</label>
+      <span id="clock"></span>
+    </details>
+    <footer>Model inspired by research on emperor penguin huddles: R. Gerum et al. (2013) <i>New J. Phys.</i> 15; A. Waters, F. Blanchette &amp; A. Kim (2012) <i>PLoS ONE</i> 7(11); C. Gilbert et al. (2006). Graphics drawn in canvas. Course project in multi-agent systems (I2SA).</footer>
+  </div>
+</div>
+
+<script src="js/sim.js"></script>
+<script src="js/render.js"></script>
+<script src="js/app.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/map.js"></script>
+</body>
+</html>
