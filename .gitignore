@@ -1,0 +1,6 @@
+# only the two projects are versioned
+/*
+!/.gitignore
+!/trails/
+!/penguins/
+tests/
